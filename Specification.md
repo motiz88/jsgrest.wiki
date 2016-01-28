@@ -46,6 +46,7 @@ SELECT ...
 
 ##### Common rules
 * If header `Prefer=representation` is set, return an array with the complete inserted/updated rows.
+
 ### PATCH request
 ##### SQL
 ```sql
