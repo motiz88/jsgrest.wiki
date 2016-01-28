@@ -39,6 +39,8 @@
 SELECT ...
 ```
 * Response is a JSON array.
+* Map `order` query parameter to `ORDER BY`.
+
 
 ## Writing
 * `POST` for `INSERT`s
