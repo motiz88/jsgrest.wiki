@@ -32,6 +32,7 @@
 * If header `Range-Unit=items`, map request's `Content-Range` to `OFFSET` and `LIMIT`.
 * Always provide `Range-Unit` and `Content-Range` in response.
   * If header `count=none` is set, don't calculate a total count and reply with `*` instead.
+
 ### GET request
 ##### SQL
 ```sql
