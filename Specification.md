@@ -40,6 +40,7 @@ SELECT ...
 ```
 * Response is a JSON array.
 * Map `order` query parameter to `ORDER BY`.
+  * PostgREST's tests and documentation differ on the default direction! Actual functionality is to default to `ASC`.
 
 
 ## Writing
