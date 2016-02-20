@@ -1,9 +1,12 @@
+This is a rough specification, written in order to jump-start development. jsgrest has since imported tests from PostgREST and used them as specs.
+
 # Startup configuration
 * Set from command line:
   * Schema name (which becomes `search_path`)
   * Listening port
   * Postgres connection string
   * Connection pool size
+  * Pure mode
 
 # Routing: Root path (`/`)
 * Serve a JSON description of the schema.
@@ -18,12 +21,9 @@
     * `ilike` to `ILIKE` (and `*` to `%` in pattern)
     * `not.ilike` to `NOT ILIKE` (and `*` to `%` in pattern)
     * _etc..._
-* Format result data as JSON (array or object as appropriate)
-  * For performance: Optionally use Postgres' own JSON functions to do it.
+* Format result data as JSON using Postgres' own JSON functions.
 * Format DB errors as HTTP status codes and JSON descriptions.
-* For security, robustness: Use parametrized queries as much as possible, don't concatenate strings at runtime.
-  * For performance: Optionally cache _prepared_ parameteric statements.
-* For performance: Stream results directly to response as much as possible, don't collect them in memory.
+* For security, robustness, all values are passed as parameters to prepared statements.
 
 ## Reading
 * `GET` for `SELECT`s
@@ -39,9 +39,7 @@
 SELECT ...
 ```
 * Response is a JSON array.
-* Map `order` query parameter to `ORDER BY`.
-  * PostgREST's tests and documentation differ on the default direction! Actual functionality is to default to `ASC`.
-
+* Map `order` query parameter to `ORDER BY`, default direction `ASC` if unspecified.
 
 ## Writing
 * `POST` for `INSERT`s
@@ -49,7 +47,7 @@ SELECT ...
 * `DELETE` for `DELETE`s
 
 ##### Common rules
-* If header `Prefer=representation` is set, return an array with the complete inserted/updated rows.
+* If header `Prefer: return=representation` is set, return an array with the complete inserted/updated rows.
 
 ### PATCH request
 ##### SQL
@@ -59,7 +57,7 @@ UPDATE $relation SET $fields_from_request WHERE $url_query_string_condition
 --   RETURNING *
 ```
 * Request body is a JSON object with fields to set on rows matching the URL condition.
-  * If header `Prefer=representation` is set, return an array with the complete updated rows.
+  * If header `Prefer: return=representation` is set, return an array with the complete updated rows.
 
 ### POST request
 ##### SQL
